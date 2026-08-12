@@ -1,0 +1,196 @@
+<Window x:Class="OFXTools.Views.JanelaPrincipal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:infra="clr-namespace:OFXTools.Infraestrutura"
+        mc:Ignorable="d"
+        Title="OFX Tools — Manutenção de Extratos"
+        Icon="/Recursos/app.ico"
+        Height="740" Width="840"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PincelFundoJanela}"
+        FontFamily="Segoe UI"
+        Foreground="{StaticResource PincelTexto}">
+
+    <Window.Resources>
+        <infra:ConversorBooleanoParaVisibilidade x:Key="BoolParaVisibilidade" />
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="OFX Tools" Style="{StaticResource Titulo}" />
+                <TextBlock Text="Visualize e ajuste conta, agência e período dos extratos bancários"
+                           Foreground="{StaticResource PincelTextoSecundario}"
+                           FontSize="13" Margin="0,4,0,0" />
+            </StackPanel>
+            <Button Content="Abrir arquivo OFX"
+                    Style="{StaticResource BotaoDestaque}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Command="{Binding ComandoAbrir}" />
+        </Grid>
+
+        <!-- Cartão de informações -->
+        <Border Grid.Row="1" Style="{StaticResource Cartao}" Margin="0,0,0,16"
+                Visibility="{Binding TemDocumento, Converter={StaticResource BoolParaVisibilidade}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,16">
+                    <TextBlock Text="BANCO" Style="{StaticResource RotuloCampo}" />
+                    <TextBlock Text="{Binding NomeBanco}" Style="{StaticResource ValorCampo}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,12,16">
+                    <TextBlock Text="PERÍODO DAS MOVIMENTAÇÕES" Style="{StaticResource RotuloCampo}" />
+                    <TextBlock Text="{Binding Documento.PeriodoFormatado}" Style="{StaticResource ValorCampo}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,16">
+                    <TextBlock Text="MOVIMENTAÇÕES" Style="{StaticResource RotuloCampo}" />
+                    <TextBlock Text="{Binding Documento.Movimentacoes.Count}" Style="{StaticResource ValorCampo}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock Text="ARQUIVO ATUAL" Style="{StaticResource RotuloCampo}" />
+                    <TextBlock Text="{Binding Documento.NomeArquivo}" Style="{StaticResource ValorCampo}"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock Text="CÓDIGO DO BANCO" Style="{StaticResource RotuloCampo}" />
+                    <TextBlock Text="{Binding Documento.CodigoBanco}" Style="{StaticResource ValorCampo}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="2">
+                    <TextBlock Text="TIPO DE CONTA" Style="{StaticResource RotuloCampo}" />
+                    <TextBlock Text="{Binding Documento.TipoConta}" Style="{StaticResource ValorCampo}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Cartão de edição -->
+        <Border Grid.Row="2" Style="{StaticResource Cartao}" VerticalAlignment="Top"
+                Visibility="{Binding TemDocumento, Converter={StaticResource BoolParaVisibilidade}}">
+            <StackPanel>
+                <TextBlock Text="Editar dados" FontSize="16" FontWeight="Bold"
+                           Foreground="{StaticResource PincelTexto}" Margin="0,0,0,16" />
+
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Agência" Style="{StaticResource RotuloCampo}" />
+                        <TextBox Style="{StaticResource CaixaTexto}"
+                                 Text="{Binding Documento.Agencia, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Conta" Style="{StaticResource RotuloCampo}" />
+                        <TextBox Style="{StaticResource CaixaTexto}"
+                                 Text="{Binding Documento.Conta, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </Grid>
+
+                <Button Content="Salvar alterações de conta/agência"
+                        Style="{StaticResource BotaoDestaque}"
+                        HorizontalAlignment="Left"
+                        Command="{Binding ComandoSalvarAlteracoes}"
+                        Margin="0,0,0,24" />
+
+                <Border Height="1" Background="{StaticResource PincelBorda}" Margin="0,0,0,24" />
+
+                <TextBlock Text="Nome do arquivo" FontSize="16" FontWeight="Bold"
+                           Foreground="{StaticResource PincelTexto}" Margin="0,0,0,16" />
+
+                <TextBlock Text="Nome (sugerido pelo período)" Style="{StaticResource RotuloCampo}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Grid.Column="0" Style="{StaticResource CaixaTexto}"
+                             Text="{Binding NomeArquivoEditavel, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Button Grid.Column="2" Content="Sugerir pelo período"
+                            Style="{StaticResource BotaoSecundario}"
+                            Command="{Binding ComandoSugerirNome}" />
+
+                    <Button Grid.Column="4" Content="Renomear arquivo"
+                            Style="{StaticResource BotaoDestaque}"
+                            Command="{Binding ComandoRenomear}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Estado vazio -->
+        <Border Grid.Row="2" Style="{StaticResource Cartao}" VerticalAlignment="Top"
+                Visibility="{Binding TemDocumento, Converter={StaticResource BoolParaVisibilidade}, ConverterParameter=inverso}">
+            <StackPanel HorizontalAlignment="Center" Margin="0,40">
+                <TextBlock Text="Nenhum arquivo carregado"
+                           FontSize="16" FontWeight="SemiBold"
+                           Foreground="{StaticResource PincelTexto}"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Clique em “Abrir arquivo OFX” para visualizar os dados do extrato."
+                           Foreground="{StaticResource PincelTextoSecundario}"
+                           FontSize="13" Margin="0,8,0,0"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <!-- Barra de status + crédito do desenvolvedor -->
+        <Border Grid.Row="3" Background="{StaticResource PincelFundoCartao}"
+                BorderBrush="{StaticResource PincelBorda}" BorderThickness="1"
+                CornerRadius="8" Padding="14,10" Margin="0,16,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="{Binding MensagemStatus}"
+                           Foreground="{StaticResource PincelTextoSecundario}"
+                           FontSize="12" TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Grid.Column="1" FontSize="12" VerticalAlignment="Center"
+                           Margin="12,0,0,0"
+                           Foreground="{StaticResource PincelTextoSecundario}">
+                    Desenvolvido por
+                    <Hyperlink NavigateUri="https://www.linkedin.com/in/joaovitordeveloper/"
+                               RequestNavigate="AoAbrirLink"
+                               Foreground="{StaticResource PincelDestaque}"
+                               TextDecorations="None"
+                               ToolTip="https://github.com/JoaoVitor-Dev">João Vitor</Hyperlink>
+                </TextBlock>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

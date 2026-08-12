@@ -1,0 +1,53 @@
+# ==========================================================================
+#  .gitignore - OFXTools (WPF / .NET)
+#  Mantém no repositório apenas o código-fonte e os assets do projeto.
+# ==========================================================================
+
+# --- Saídas de build ---
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+build/
+publish/
+[Pp]ublish/
+*.dll
+*.exe
+*.pdb
+
+# --- Arquivos de usuário / IDE ---
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+.vscode/
+.idea/
+
+# --- Restauração de pacotes NuGet ---
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.assets.json
+packages/
+
+# --- Cache e logs ---
+*.cache
+*.log
+*.tlog
+*.binlog
+_ReSharper*/
+*.DotSettings.user
+
+# --- Sistema operacional ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Dados de teste (extratos reais não devem ir para o repositório) ---
+*.ofx
